@@ -15,7 +15,6 @@ import (
 	"sort"
 	"strconv"
 	"strings"
-	"syscall"
 	"time"
 
 	"github.com/selfstream-hub/esteira/internal/recipe"
@@ -133,8 +132,7 @@ func Exec(ctx context.Context, s Spec, lim Limits, log io.Writer) error {
 		for k, v := range s.Env {
 			cmd.Env = append(cmd.Env, k+"="+v)
 		}
-		cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
-		cmd.Cancel = func() error { return syscall.Kill(-cmd.Process.Pid, syscall.SIGKILL) }
+		isolateProcessGroup(cmd)
 	} else {
 		cmd = exec.CommandContext(ctx, "docker", DockerArgs(s, lim)...)
 		cmd.Env = os.Environ()
