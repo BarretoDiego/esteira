@@ -1,0 +1,79 @@
+[
+  {
+    "file": "execucoes-desktop.png",
+    "feature": "Execuções (pipelines)",
+    "platform": "Desktop",
+    "alt": "Lista de execuções da Esteira com pipelines de três repositórios, status, commit, gatilho e jobs reaproveitados",
+    "caption": "Cada push, reexecução ou disparo manual vira uma execução; aqui você acompanha todas, filtra por repositório e vê o que foi reaproveitado."
+  },
+  {
+    "file": "execucao-detalhe-desktop.png",
+    "feature": "Detalhe da execução",
+    "platform": "Desktop",
+    "alt": "Detalhe de um pipeline com o grafo Build, Espelhos e Deploy, relatório de testes e passos do job ci",
+    "caption": "Você vê o caminho do commit do build ao deploy e os espelhos GitHub e Bitbucket, e pode reexecutar ou forçar um novo build."
+  },
+  {
+    "file": "execucao-log-desktop.png",
+    "feature": "Log por passo e grupos",
+    "platform": "Desktop",
+    "alt": "Job ci com o passo Testes expandido mostrando grupos de subtarefas e o log de cada um",
+    "caption": "Cada passo tem status, duração e o próprio log, com grupos recolhíveis para achar rápido o trecho que interessa."
+  },
+  {
+    "file": "execucao-falha-desktop.png",
+    "feature": "Execução com falha",
+    "platform": "Desktop",
+    "alt": "Execução falha com resumo JUnit apontando dois testes quebrados e o log do passo que falhou",
+    "caption": "Quando um build quebra, o painel mostra quais testes falharam e a saída do passo, sem precisar abrir o servidor."
+  },
+  {
+    "file": "execucao-ao-vivo-desktop.png",
+    "feature": "Log ao vivo",
+    "platform": "Desktop",
+    "alt": "Job em andamento com passos concluídos, o passo Build em execução e o indicador de log ao vivo",
+    "caption": "Você acompanha o build enquanto ele roda e pode cancelar o job se algo estiver errado."
+  },
+  {
+    "file": "receitas-desktop.png",
+    "feature": "Receitas e runners por job",
+    "platform": "Desktop",
+    "alt": "Tela de receitas com jobs, plataformas, gatilhos, onde cada job pode rodar e se o tree já foi buildado",
+    "caption": "Aqui você confere o que o .esteira.yml pede, onde cada job roda e dispara uma execução manual na hora."
+  },
+  {
+    "file": "runners-desktop.png",
+    "feature": "Runners e aparelhos pareados",
+    "platform": "Desktop",
+    "alt": "Painel de runners com o servidor do homelab, a ocupação da fila e os aparelhos pareados online e offline",
+    "caption": "Você vê onde os jobs podem rodar, quanto o servidor está ocupado e quais aparelhos estão pareados para builds nativos."
+  },
+  {
+    "file": "insights-desktop.png",
+    "feature": "Insights de builds",
+    "platform": "Desktop",
+    "alt": "Painel de insights com execuções por dia, taxa de reaproveitamento, tempo economizado e métricas por job",
+    "caption": "Mede quanto a Esteira buildou, quanto reaproveitou e quanto tempo isso poupou ao longo de 30 dias."
+  },
+  {
+    "file": "configuracao-desktop.png",
+    "feature": "Configuração e espelhos",
+    "platform": "Desktop",
+    "alt": "Tela de configuração com dados do servidor, repositórios, comandos de remote e espelhos para forges",
+    "caption": "Você cria repositórios, copia o remote para o git push e gerencia os espelhos GitHub, Bitbucket ou Forgejo."
+  },
+  {
+    "file": "execucoes-mobile.png",
+    "feature": "Execuções no celular",
+    "platform": "Celular (PWA)",
+    "alt": "Lista de execuções da Esteira em tela de celular, com cartões de status, repositório e commit",
+    "caption": "Acompanhe os pipelines do homelab pelo celular, instalando a interface web como PWA."
+  },
+  {
+    "file": "execucao-detalhe-mobile.png",
+    "feature": "Detalhe da execução no celular",
+    "platform": "Celular (PWA)",
+    "alt": "Detalhe de uma execução no celular com o grafo de Build, Espelhos e Deploy em coluna",
+    "caption": "No celular o grafo vira uma coluna e você reexecuta ou confere cada job com um toque."
+  }
+]

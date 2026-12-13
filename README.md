@@ -211,6 +211,11 @@ No forge, use o gate de [examples/github-gate.yml](examples/github-gate.yml) ou 
 | `PUT\|DELETE /v1/repos/{repo}/mirrors/{name}`, `POST /v1/repos`, `DELETE /v1/devices/{id}` | configuração pelos clientes |
 | `GET /dl/{sha256}/{arquivo}`, `/git/homebrew-tap.git` | Homebrew (token ou login da tailnet permitido) |
 
+## Capturas de tela da documentação
+
+`scripts/capture-docs.mjs` sobe o servidor real com dados fictícios (`scripts/docs-demo`, diretório temporário e porta livre) e salva os PNGs em `docs/screenshots/`.
+Rode com `PLAYWRIGHT_CORE=<node_modules/playwright-core> CHROMIUM_PATH=<Chromium> node scripts/capture-docs.mjs [nome ...]` (precisa de Go e Node).
+
 ## Testes
 
 ```sh
