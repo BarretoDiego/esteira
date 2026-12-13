@@ -1,0 +1,26 @@
+version: 1
+jobs:
+  agent-linux:
+    platform: linux/amd64
+    image: rust:1.91-bookworm
+    run: |
+      cd apps/homelab-agent/rust
+      cargo test --locked
+      cargo build --release --locked
+      mkdir -p /workspace/dist
+      cp target/release/homelab-agentd /workspace/dist/homelab-agentd-linux-amd64
+    caches:
+      - /usr/local/cargo/registry
+      - /usr/local/cargo/git
+      - /workspace/apps/homelab-agent/rust/target
+    artifacts: [dist]
+    timeout: 45m
+  agent-mac:
+    platform: darwin/arm64
+    run: |
+      export CARGO_TARGET_DIR="$HOME/Library/Caches/esteira/homelab-agent-target"
+      cd apps/homelab-agent/rust
+      cargo build --release --locked
+      mkdir -p "$OLDPWD/dist"
+      cp "$CARGO_TARGET_DIR/release/homelab-agentd" "$OLDPWD/dist/homelab-agentd-darwin-arm64"
+    artifacts: [dist]

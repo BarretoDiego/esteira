@@ -1,0 +1,17 @@
+# bitbucket-pipelines.yml — o step termina cedo quando a Esteira já buildou o commit.
+# BB_STATUS_TOKEN: variável segura do repositório (token com leitura de pull requests/commits).
+pipelines:
+  default:
+    - step:
+        name: ci
+        script:
+          - |
+            for _ in $(seq 1 12); do
+              state=$(curl -fsS -H "Authorization: Bearer $BB_STATUS_TOKEN" \
+                "https://api.bitbucket.org/2.0/repositories/$BITBUCKET_REPO_FULL_NAME/commit/$BITBUCKET_COMMIT/statuses/build/esteira-ci" \
+                | sed -n 's/.*"state": *"\([A-Z]*\)".*/\1/p' || true)
+              [ "$state" = SUCCESSFUL ] && { echo "Esteira já buildou."; exit 0; }
+              [ "$state" = FAILED ] && { echo "Esteira reportou falha."; exit 1; }
+              sleep 10
+            done
+          - make ci   # o mesmo comando que o .esteira.yml roda

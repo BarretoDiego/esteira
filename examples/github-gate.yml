@@ -1,0 +1,30 @@
+# .github/workflows/ci.yml — pula o build quando a Esteira já buildou este commit.
+# A Esteira espelha o push e publica o status `esteira/<job>`; o gate espera até ~2 min.
+name: ci
+on: [push]
+permissions:
+  contents: read
+  statuses: read
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOB: ci            # nome do job no .esteira.yml
+        run: |
+          for _ in $(seq 1 12); do
+            state=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/statuses" \
+              --jq "[.[] | select(.context==\"esteira/$JOB\")][0].state // \"\"")
+            case "$state" in
+              success) echo "built=true" >> "$GITHUB_OUTPUT"; echo "Esteira já buildou."; exit 0 ;;
+              failure|error) echo "Esteira reportou falha."; exit 1 ;;
+            esac
+            sleep 10
+          done
+          echo "built=false" >> "$GITHUB_OUTPUT"
+      - if: steps.gate.outputs.built != 'true'
+        uses: actions/checkout@v4
+      - if: steps.gate.outputs.built != 'true'
+        run: make ci   # o mesmo comando que o .esteira.yml roda
